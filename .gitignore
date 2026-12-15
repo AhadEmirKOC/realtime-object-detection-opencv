@@ -23,6 +23,12 @@ runs/
 *.mkv
 *.csv
 
+# Demo varlıkları: kaynak fotoğraflar indirilir, README çıktıları repoda kalır
+demo_assets/
+!demo/*.csv
+!demo/*.jpg
+!demo/*.gif
+
 # Editör / işletim sistemi
 .vscode/
 .idea/

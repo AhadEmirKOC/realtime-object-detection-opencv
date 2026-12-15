@@ -16,6 +16,31 @@ Bu proje; OpenCV ile görüntü/video işleme, YOLO ile nesne tespiti ve tespit 
 - Her karedeki tespitleri **CSV**'ye yazma (`--csv`)
 - `q` / `ESC` ile temiz çıkış, kamera ve dosya kaynaklarının düzgün serbest bırakılması
 
+## Demo
+
+Aşağıdaki çıktı, `scripts/make_demo_video.py` ile üretilen 7 saniyelik örnek klipte (`yolov8n`, `--track`, `--conf 0.3`) alınmıştır:
+
+![Nesne tespiti ve takip çıktısı](demo/demo_preview.gif)
+
+| Metrik | Değer |
+|---|---|
+| İşlenen kare | 210 |
+| Toplam tespit | 650 |
+| Ortalama güven | 0.77 |
+| Sınıf dağılımı | person (423), bus (105), tie (98), stop sign (23), chair (1) |
+| Takip edilen tekil nesne | 8 |
+| Ortalama hız | ~15 FPS (RTX 4060 Laptop, 1280×720, YOLOv8n) |
+
+Tek kare örnekleri: [kare 75](demo/demo_frame_075.jpg) · [kare 180](demo/demo_frame_180.jpg)
+
+> Depoyu şişirmemek için yalnızca GIF, iki kare ve CSV tutulur. Videoyu yeniden üretmek için:
+>
+> ```bash
+> python scripts/make_demo_video.py --out demo/demo_input.mp4
+> python main.py --source demo/demo_input.mp4 --no-show --track \
+>     --save-video demo/demo_annotated.mp4 --csv demo/detections.csv
+> ```
+
 ## Kurulum
 
 ```bash
@@ -92,10 +117,13 @@ Bu CSV; bölgeye giren kişi sayısı, ortalama güven, nesne sayısının zaman
 ```
 .
 ├── main.py              # CLI, video döngüsü, çıktı yönetimi
+├── scripts/
+│   └── make_demo_video.py  # fotoğraflardan demo klibi üretir
 ├── src/
 │   ├── detector.py      # YOLO sarmalayıcısı (tespit + takip)
 │   ├── draw.py          # Kutu/etiket ve HUD çizimi
 │   └── logger.py        # CSV kayıt modülü
+├── demo/                # README'de gösterilen GIF, kareler ve CSV
 ├── tests/
 │   └── test_logger.py
 ├── requirements.txt
